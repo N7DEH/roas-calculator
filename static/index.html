@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-even ROAS calculator</title>
+<meta name="claude:search" content="Break-even ROAS calculator for online shops. Enter price, VAT, costs, returns, ad spend and the sales Google reports to see profit or loss per order, the break-even ROAS and what would need to change. Pink and black page with a bar chart of where each pound goes, a worked example and the full formula. Also called a Google Ads profit calculator.">
+<meta name="description" content="See whether your Google Ads make money once VAT, refunds and costs come off. Free, no sign-up, with the full formula and a worked example.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--k:#050609;--p:#EBCFCE;--c:#B9FAF8;--o:#FF8A4A;--w:#fff;--g:#B7BFC1;--l:#33393c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:var(--w);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,40px)}p{margin:.6em 0;max-width:66ch}
+.in{max-width:1160px;margin:auto;padding:0 20px}a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--p);color:var(--k);padding:26px 0 30px}header b{font-weight:600}
+header h1{font-size:clamp(38px,6vw,60px);margin:22px 0 10px;max-width:16ch}header p{font-size:19px;margin:0}
+.embed header,.embed footer,.embed .ex,.embed .how{display:none!important}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;padding:36px 20px 52px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-size:21px;font-weight:600;padding:0;margin-bottom:10px;color:var(--p)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:end}
+label{display:block;font-size:16px}label small,.q small{display:block;color:var(--g);font-size:14px;line-height:1.35}
+input[type=number],select{width:100%;height:48px;margin-top:6px;background:#14181a;color:#fff;border:1px solid #667073;border-radius:4px;padding:0 12px;font:500 17px Outfit,sans-serif}
+.q{margin-top:16px}.q div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.q label{position:relative}.q input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.q span{display:block;padding:10px 18px;min-height:44px;border:1px solid #667073;border-radius:4px}
+.q input:checked+span{background:var(--p);color:var(--k);border-color:var(--p);font-weight:600}.q input:focus-visible+span{outline:3px solid var(--c);outline-offset:3px}
+.out{position:sticky;top:20px;align-self:start}
+.big{font-size:clamp(38px,5vw,56px)}.loss{color:var(--o)}.gain{color:var(--c)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--l);margin:18px 0}
+.pair div{padding:12px 0}.pair b{display:block;font-size:30px;font-weight:600;line-height:1.2}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:9px 0;font-size:16px}.row i{grid-column:1/-1;height:9px;background:#1c2224;display:block}
+.row i u{display:block;height:100%;background:var(--p)}
+.row:last-child{font-weight:600;border-top:1px solid var(--l);padding-top:10px}
+h3{font-size:19px;font-weight:600;margin:24px 0 6px}ul{margin:0;padding-left:20px}li{margin:6px 0}
+button{background:none;color:#fff;border:1px solid #667073;border-radius:4px;min-height:44px;padding:0 18px;font:500 16px Outfit,sans-serif;cursor:pointer}
+@media(max-width:800px){.tool{grid-template-columns:minmax(0,1fr);gap:20px}.out{position:static}}
+</style>
+<header><div class="in"><b>No7. Digital</b><h1>Are your Google Ads making money?</h1><p>Google shows you sales. This shows what's left after VAT, refunds, costs and the ads themselves.</p></div></header>
+<main><div class="in tool"><form id="f">
+<p style="margin-top:0;color:var(--g)">The numbers below are a made-up example. Replace them with your own.</p>
+<fieldset><legend>One typical order</legend><div class="two">
+<label>Currency<select id="cur"><option>£</option><option>€</option><option>$</option></select></label>
+<label>What the customer pays<small>Average order</small><input id="price" type="number" min="0" step="any" value="320" inputmode="decimal"></label>
+<label>What the goods cost you<small>Without VAT you can reclaim</small><input id="cost" type="number" min="0" step="any" value="110" inputmode="decimal"></label>
+<label>Packing and delivery<small>What it costs you</small><input id="ship" type="number" min="0" step="any" value="10" inputmode="decimal"></label>
+<label>Card and platform fees, %<input id="fee" type="number" min="0" max="100" step="any" value="2.9" inputmode="decimal"></label>
+<label>VAT or sales tax in that price, %<small>UK usually 20, Netherlands 21. Enter 0 if none.</small><input id="vat" type="number" min="0" max="100" step="any" value="20" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Returns</legend><div class="two">
+<label>Orders sent back, %<input id="ret" type="number" min="0" max="100" step="any" value="25" inputmode="decimal"></label>
+<label>Of those, sold again at full price, %<input id="resale" type="number" min="0" max="100" step="any" value="80" inputmode="decimal"></label>
+<label>Your cost for each return<small>Postage and handling</small><input id="rship" type="number" min="0" step="any" value="6" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Your ads, for one month</legend><div class="two">
+<label>Google Ads spend<small>The Cost column</small><input id="spend" type="number" min="0" step="any" value="2000" inputmode="decimal"></label>
+<label>Sales Google reports<small>The Conv. value column</small><input id="sales" type="number" min="0" step="any" value="6400" inputmode="decimal"></label>
+<label>Management fee<small>Leave at 0 if none</small><input id="mgmt" type="number" min="0" step="any" value="0" inputmode="decimal"></label></div>
+<div class="q" id="qv">Does Google's sales figure include VAT?<small>Compare one day's orders in your shop with the same day in Google Ads, or ask whoever set up your tracking.</small><div>
+<label><input type="radio" name="gv" id="gv1" value="1" checked><span>Yes</span></label><label><input type="radio" name="gv" id="gv0" value="0"><span>No</span></label><label><input type="radio" name="gv" id="gvx" value="x"><span>Not sure</span></label></div></div>
+<div class="q">Are refunds already taken off it?<small>Usually no, unless someone set this up.</small><div>
+<label><input type="radio" name="gr" id="gr1" value="1"><span>Yes</span></label><label><input type="radio" name="gr" id="gr0" value="0" checked><span>No</span></label><label><input type="radio" name="gr" id="grx" value="x"><span>Not sure</span></label></div></div></fieldset>
+<button type="button" id="reset">Back to the example</button></form>
+<section class="out" aria-live="polite"><div class="big" id="head"></div><p id="sub"></p>
+<div class="pair"><div>Your ROAS<b id="roas"></b></div><div>Break-even ROAS<b id="be"></b></div></div>
+<p style="color:var(--g);font-size:15px">ROAS is the sales Google reports divided by what you spent on ads.</p>
+<h3 id="wt"></h3><div id="bars"></div><div id="lev"></div></section></div>
+<style>.ex{background:var(--p);color:var(--k);padding:50px 0}.ex .in,.how .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 50px}.how{padding:50px 0}.f{border-left:0;background:#14181a;padding:16px 18px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid var(--l);padding:26px 0}footer a.b{display:inline-block;background:var(--p);color:var(--k);padding:12px 20px;border-radius:4px;font-weight:600;text-decoration:none}
+@media(max-width:800px){.ex .in,.how .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="ex"><div class="in"><h2>How a 3.2x return can still lose money</h2><div>
+<p style="margin-top:0">Take a made-up shop selling a £320 dress that costs £110 to make. Google reports £6,400 of sales from £2,000 of ads. That's 3.2x.</p>
+<p>The quick sum, 1 divided by the margin after the cost of the dress, puts break-even at 1.52x. The shop looks well clear.</p>
+<p>Now take off £53.33 of VAT. A quarter of orders are refunded, which averages £66.67 an order. Goods, postage and fees take £108.78, and the ads take £100. The shop is left <strong>£8.78 down on every order</strong>. Its real break-even is 3.51x.</p>
+<p>One setting can change the answer. If Google's figure left VAT out, the same shop would make £7.89 an order. So check that first.</p></div></div></section>
+<section class="how"><div class="in"><h2>The sums, in full</h2><div>
+<p class="f" style="margin-top:0"><strong>Left before ads, per order</strong> = price without VAT × share of orders kept − goods you can't resell or that customers keep − delivery − fees − cost of returns</p>
+<p class="f"><strong>Break-even ROAS</strong> = the value Google records for an order ÷ what's left before ads</p>
+<p>If you pay a management fee, it's added to the cost of the ads.</p>
+<p><strong>What it leaves out.</strong> Rent, wages and other overheads. Repeat orders, which mean you can afford to pay more for a first one. And sales you'd have had anyway: people who search your shop's name may have bought without the ad, so look at those campaigns separately.</p>
+<p>It assumes card fees aren't returned when you refund an order. It's a guide, not accounting advice.</p></div></div></section></main>
+<footer><div class="in"><p>Want a second pair of eyes on your numbers?</p><a class="b" href="https://www.no7.digital/contact">Book a 20-minute call</a></div></footer>
+<script>{
+const $=i=>document.getElementById(i),ids=['price','cost','ship','fee','vat','ret','resale','rship','spend','sales','mgmt'],f=$('f'),def={},KEY='no7-roas';
+[...ids,'cur'].forEach(i=>def[i]=$(i).value);
+const pick=n=>f.querySelector(`[name=${n}]:checked`).value;
+function calc(v,gv,gr){const r=v.ret/100,net=v.price/(1+v.vat/100),vatA=v.price-net,ref=net*r,goods=v.cost*(1-r*v.resale/100),post=v.ship+r*v.rship,fees=v.price*v.fee/100,left=net-ref-goods-post-fees,G=(gv?v.price:net)*(gr?1-r:1),orders=G>0?v.sales/G:0,adT=v.spend+v.mgmt,ad=orders>0?adT/orders:0;
+return{net,vatA,ref,goods,post,fees,left,G,orders,ad,profit:left-ad,be:left>0&&v.spend>0?G/left*adT/v.spend:left>0?G/left:Infinity}}
+window.no7calc=calc;
+const solve=(fn,lo,hi)=>{if(fn(lo)*fn(hi)>0)return null;for(let i=0;i<60;i++){const m=(lo+hi)/2;fn(lo)*fn(m)<=0?hi=m:lo=m}return(lo+hi)/2};
+function draw(){const v={},c=$('cur').value;let bad=false;ids.forEach(i=>{const e=$(i),n=parseFloat(e.value);if(!isFinite(n)||n<0||(e.max&&n>+e.max))bad=true;v[i]=n});
+const m=(n,d)=>(n<0?'−':'')+c+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:d??2,maximumFractionDigits:d??2}),x=n=>isFinite(n)?n.toFixed(2)+'x':'None';
+const H=(t,k)=>{$('head').textContent=t;$('head').className='big '+k};
+$('qv').hidden=v.vat===0;
+if(bad||!v.price||!v.spend||!v.sales){H('Fill in every box','');$('sub').textContent='Prices, ad spend and sales need to be above zero, and percentages between 0 and 100.';['roas','be'].forEach(i=>$(i).textContent='–');$('wt').textContent='';$('bars').replaceChildren();$('lev').replaceChildren();return size()}
+const gv=v.vat===0?'1':pick('gv'),gr=pick('gr'),all=[];(gv=='x'?[1,0]:[+gv]).forEach(a=>(gr=='x'?[0,1]:[+gr]).forEach(b=>all.push(calc(v,a,b))));
+if(all.some(a=>a.G<=0)){H('Every order comes back','loss');$('sub').textContent='With 100% returns there are no sales left to pay for the ads.';['roas','be'].forEach(i=>$(i).textContent='–');$('wt').textContent='';$('bars').replaceChildren();$('lev').replaceChildren();return size()}
+all.sort((a,b)=>a.profit-b.profit);const w=all[0],b=all[all.length-1],range=b.profit-w.profit>.005;
+if(w.left<=0){H('Each order loses money before ads','loss');$('sub').textContent=`After VAT, refunds and costs there's ${m(w.left)} left, so no ROAS would break even. Prices, costs or returns come first.`}
+else if(range&&w.profit<0&&b.profit>=0){H('It depends on your tracking','');$('sub').textContent=`Somewhere between a loss of ${m(-w.profit)} and a profit of ${m(b.profit)} an order. Find out what Google's sales figure includes before you change your spending.`}
+else{const L=w.profit<-.005,z=Math.abs(w.profit)<.005&&!range;H(z?'You break even':(L?'You lose ':'You make ')+(range?`${m(Math.min(Math.abs(w.profit),Math.abs(b.profit)))} to ${m(Math.max(Math.abs(w.profit),Math.abs(b.profit)))}`:m(Math.abs(w.profit)))+' an order',L?'loss':'gain');
+$('sub').textContent=range?'The range is there because you aren’t sure what Google’s figure includes.':`About ${m(Math.abs(w.profit*w.orders),0)} ${L?'lost':'made'} over the month, on roughly ${Math.round(w.orders).toLocaleString('en-GB')} orders, before rent, wages and other overheads.`}
+$('roas').textContent=x(v.sales/v.spend);const bs=all.map(a=>a.be).sort((p,q)=>p-q);$('be').textContent=bs[bs.length-1]-bs[0]>.005?x(bs[0]).replace('x','')+' to '+x(bs[bs.length-1]):x(bs[0]);
+$('wt').textContent=`Where each ${m(v.price,v.price%1?2:0)} goes`+(range?' (worst case)':'');
+$('bars').replaceChildren(...[['VAT',w.vatA],['Refunds, averaged out',w.ref],['Goods',w.goods],['Delivery and returns cost',w.post],['Card and platform fees',w.fees],['Google Ads'+(v.mgmt?' and management':''),w.ad],[w.profit<0?'Short by':'Left for you',w.profit]].map(([t,n],i)=>{const d=document.createElement('div'),s=document.createElement('span'),q=document.createElement('b'),k=document.createElement('i'),u=document.createElement('u');d.className='row';s.textContent=t;q.textContent=m(n);u.style.width=Math.min(100,Math.abs(n)/v.price*100)+'%';if(i==6)u.style.background=n<0?'var(--o)':'var(--c)';k.append(u);d.append(s,q,k);return d}));
+const L=$('lev');L.replaceChildren();
+if(w.profit<-.005){const p=k=>n=>{const a=calc({...v,[k]:n},1,0);return a.left-w.ad},it=[];if(w.left>0)it.push(`Ads cost ${m(w.left)} an order or less, down from ${m(w.ad)}`);
+let s=solve(p('price'),v.price,v.price*20);if(s)it.push(`Raise the average order to ${m(Math.ceil(s),0)}`);s=solve(p('cost'),0,v.cost);if(s!=null)it.push(`Cut the cost of goods to ${m(s)}`);s=solve(p('ret'),0,v.ret);if(s!=null)it.push(`Bring returns down to ${(Math.floor(s*10)/10)}%`);
+if(it.length){const h=document.createElement('h3'),ul=document.createElement('ul');h.textContent='Any one of these would get you to break-even';it.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li)});L.append(h,ul);const n=document.createElement('p');n.style.cssText='color:var(--g);font-size:15px';n.textContent='Each assumes the number of orders stays the same.';L.append(n)}}
+size()}
+function size(){try{parent!==window&&parent.postMessage({type:'roas-calc-height',height:document.body.scrollHeight},'*')}catch{}}
+function save(){try{const o={gv:pick('gv'),gr:pick('gr')};[...ids,'cur'].forEach(i=>o[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(o))}catch{}}
+function load(o){[...ids,'cur'].forEach(i=>{if(o[i]!=null)$(i).value=o[i]});['gv','gr'].forEach(n=>{const e=$(n+o[n]);if(e)e.checked=true})}
+if(location.hash=='#embed'||(self!==top&&/(netlify\.app|localhost)$/.test(location.hostname)))document.body.classList.add('embed');
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)load(o)}catch{}
+f.addEventListener('input',()=>{draw();save()});f.addEventListener('submit',e=>e.preventDefault());
+$('reset').onclick=()=>{load({...def,gv:'1',gr:'0'});draw();save()};
+new ResizeObserver(size).observe(document.body);draw();
+}</script></body></html>
