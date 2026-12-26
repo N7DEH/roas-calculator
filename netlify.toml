@@ -1,0 +1,4 @@
+# Serves the single-page calculator in /static. The old React version stays in /src.
+[build]
+  command = ""
+  publish = "static"
